@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Projeto Casa 10×20m — Versão 2.0 (Maquete 3D, Cortes &amp; Plantas)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">v2.0</div>
+        <div class="brand-text">
+          <h1>Projeto Casa 10×20 m — v2.0 Otimizada</h1>
+          <p>Escada Caracol 3 Níveis · Suíte + 3 Banheiros · Lavanderia sob Entrada · Mini Jardim</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Modo de visualização">
+        <button id="tab-3d" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-3d" type="button">
+          Maquete 3D
+        </button>
+        <button id="tab-2d" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2d" type="button">
+          Fachada, Cortes &amp; Plantas 2D
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="pill" title="Renderização sob demanda: a GPU só trabalha enquanto você interage">GPU sob demanda</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- PANEL 3D -->
+      <section id="panel-3d" class="view-panel is-active" role="tabpanel" aria-labelledby="tab-3d">
+        <div class="viewport-wrap">
+          <div id="canvas-3d-host" class="canvas-host" tabindex="0" aria-label="Área interativa da maquete 3D versão 2.0"></div>
+          <div id="labels-layer" class="labels-layer" aria-hidden="true"></div>
+
+          <div class="hud-bottom-left" aria-label="Dicas de navegação 3D">
+            <span><strong>1 dedo / Arrastar:</strong> girar</span>
+            <span><strong>2 dedos / Scroll:</strong> zoom</span>
+            <span><strong>Botão dir. / Shift:</strong> mover</span>
+          </div>
+
+          <div id="webgl-fallback" class="fallback-box" hidden>
+            <h2>Não foi possível iniciar o motor 3D</h2>
+            <p id="webgl-fallback-msg">
+              Verifique a conexão com a internet (para carregar a biblioteca Three.js) ou se WebGL está habilitado no navegador.
+            </p>
+            <button id="btn-go-2d" class="btn-primary" type="button">Abrir Plantas, Fachada &amp; Cortes 2D (offline)</button>
+          </div>
+        </div>
+
+        <!-- Sidebar 3D Controls -->
+        <aside class="sidebar" aria-label="Controles da maquete 3D v2.0">
+          <div class="control-group">
+            <h2>Câmeras Rápidas</h2>
+            <div class="btn-grid">
+              <button class="ctrl-btn is-active" data-cam="front" type="button">Fachada Frontal</button>
+              <button class="ctrl-btn" data-cam="street" type="button">Perspectiva Rua</button>
+              <button class="ctrl-btn" data-cam="pillars" type="button">Pilares 6m &amp; Garagem</button>
+              <button class="ctrl-btn" data-cam="interior" type="button">Sala, Caracol &amp; L</button>
+              <button class="ctrl-btn" data-cam="pool" type="button">Fundos &amp; Piscina</button>
+              <button class="ctrl-btn" data-cam="aerial" type="button">Vista Aérea</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h2>Modo de Visualização</h2>
+            <div class="toggle-list">
+              <label class="switch-row">
+                <span>Cores do Esboço (Word)</span>
+                <input id="toggle-sketch" type="checkbox" />
+              </label>
+              <label class="switch-row">
+                <span>Raio-X (ver interiores/banheiros)</span>
+                <input id="toggle-xray" type="checkbox" />
+              </label>
+              <label class="switch-row">
+                <span>Mostrar Muro Frontal</span>
+                <input id="toggle-wall" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Mostrar Telhado &amp; Calhas</span>
+                <input id="toggle-roof" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Mostrar Carros (escala)</span>
+                <input id="toggle-cars" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Etiquetas dos Cômodos</span>
+                <input id="toggle-labels" type="checkbox" checked />
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h2>Iluminação</h2>
+            <div class="segmented" role="group" aria-label="Horário do dia">
+              <button class="seg-btn is-active" data-light="day" type="button">Manhã</button>
+              <button class="seg-btn" data-light="sunset" type="button">Entardecer</button>
+              <button class="seg-btn" data-light="night" type="button">Noite</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h2>Acabamento (Alvenaria)</h2>
+            <div class="segmented" role="group" aria-label="Paleta de materiais">
+              <button class="seg-btn is-active" data-palette="modern" type="button">Branco/Mad.</button>
+              <button class="seg-btn" data-palette="brick" type="button">Tijolinho</button>
+              <button class="seg-btn" data-palette="warm" type="button">Areia/Telha</button>
+            </div>
+          </div>
+
+          <div class="control-group specs-card">
+            <h2>Melhorias Arquitetônicas v2.0</h2>
+            <ul>
+              <li><strong>Escada Caracol Única (Ø 1,40 m):</strong> Liga Subsolo ↔ Térreo ↔ Superior na faixa entre Sala/Cozinha — <em>zero conflito com os 2 carros</em>.</li>
+              <li><strong>Lavanderia + Ferramentaria:</strong> Sob a entrada social (ao lado da rampa), liberando toda a garagem sob a casa + <strong>Mini Jardim</strong> junto ao corredor direito.</li>
+              <li><strong>Quartos otimizados (3,4 m larg.):</strong> Quarto 1 (frente) + <strong>BWC Social</strong> no meio + Quarto 2 + <strong>Suíte c/ BWC privativo</strong> nos fundos (na reta do Escritório).</li>
+              <li><strong>Prumada Hidráulica Direita:</strong> <strong>BWC Subsolo</strong> (entre Garagem e Gourmet) alinhado exatamente abaixo do <strong>Lavabo/BWC Térreo</strong> (entre Sala e Cozinha, c/ janela p/ corredor).</li>
+            </ul>
+            <p class="eng-note">
+              <strong>Nota conceitual:</strong> Estudo volumétrico/layout para apresentação inicial. Pilares (6 m), vigas (5 m), muro de arrimo, escada caracol e prumadas devem ser validados por engenheiro/arquiteto.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2D -->
+      <section id="panel-2d" class="view-panel" role="tabpanel" aria-labelledby="tab-2d" hidden>
+        <div class="panel-2d-inner">
+          <div class="toolbar-2d">
+            <div class="segmented" role="group" aria-label="Escolha o desenho técnico 2D">
+              <button class="seg-btn is-active" data-view2d="plans" type="button">Plantas Baixas (3 Níveis)</button>
+              <button class="seg-btn" data-view2d="facade" type="button">Fachada Frontal</button>
+              <button class="seg-btn" data-view2d="sectionA" type="button">Corte A: Sala</button>
+              <button class="seg-btn" data-view2d="sectionB" type="button">Corte B: Cozinha</button>
+              <button class="seg-btn" data-view2d="longitudinal" type="button">Corte Lateral (20 m)</button>
+            </div>
+
+            <div class="toolbar-2d-right">
+              <label class="switch-inline">
+                <input id="toggle-2d-sketch" type="checkbox" />
+                <span>Cores do esboço</span>
+              </label>
+              <label class="switch-inline">
+                <input id="toggle-2d-dims" type="checkbox" checked />
+                <span>Cotas (m)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="svg-stage" id="svg-2d-host"></div>
+
+          <div class="legend-2d" id="legend-2d"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Three.js UMD with automatic fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+          onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/build/three.min.js';"></script>
+  <script src="drawings2d.js"></script>
+  <script src="scene3d.js"></script>
+</body>
+</html>
